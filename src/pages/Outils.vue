@@ -309,7 +309,7 @@
         </p>
         <p>
           La demande de test doit être adressée par mail à
-          <strong>jamshid.kohandel@modernisation.gouv.fr</strong>.
+          <strong>contact@design.numerique.gouv.fr</strong>.
         </p>
       </section>
 

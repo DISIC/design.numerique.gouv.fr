@@ -325,7 +325,7 @@
                   <li>Durée : <strong>13h</strong></li>
                 </ul>
               </li-->
-              <li>
+              <!--li>
                 <a
                   href="https://fr.wikiversity.org/wiki/Mise_en_%C5%93uvre_de_l_accessibilite_numerique"
                   title="Mise en œuvre de l’accessibilité numérique - Nouvelle fenêtre"
@@ -342,7 +342,7 @@
                     mais garde toute sa pertinence.
                   </li>
                 </ul>
-              </li>
+              </li-->
               <li>
                 <a
                   href="https://mentor.gouv.fr/catalog/314"

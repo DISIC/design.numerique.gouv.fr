@@ -27,14 +27,14 @@
             />
           </div>
           <p class="fr-footer__content-desc">
-            DesignGouv est propulsé par la
+            <!--DesignGouv est propulsé par la
             <a
               href="https://numerique.gouv.fr"
               title="direction interministérielle du numérique - Nouvelle fenêtre"
               target="_blank"
               rel="noreferrer noopener"
               >direction interministérielle du numérique</a
-            >. Le
+            >.--> Le
             <a
               href="https://github.com/DISIC/design.numerique.gouv.fr"
               title="code source - Nouvelle fenêtre"

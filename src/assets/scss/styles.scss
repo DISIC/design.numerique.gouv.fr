@@ -38,6 +38,11 @@ code {
     }
   }
 
+  &-inline-badges {
+    display: inline-flex !important;
+    vertical-align: middle !important;
+  }
+
   &-flex {
     display: flex;
 
@@ -52,7 +57,7 @@ code {
     &--align-center {
       align-items: center;
     }
-    
+
   }
 
   &-flex-start {

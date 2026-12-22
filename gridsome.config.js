@@ -306,7 +306,6 @@ module.exports = {
     Article: "/articles/:slug",
     Role: "/accessibilite-numerique/roles-cles/:slug",
     Tag: "/articles/tag/:id",
-    Formation: "/formations/:slug",
     Entretien: "/entretiens/:firstName-:lastName",
     Expert: "/expert-experte/:firstName-:lastName",
     //ExpertsEtExpertes: '/experts/:lastName'

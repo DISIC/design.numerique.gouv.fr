@@ -25,16 +25,16 @@
           />Formations
         </h1>
         <p class="fr-text--lead">
-          Les ateliers s’adressent exclusivement aux agents et salariés des
-          services publics : renseignez-vous, inscrivez-vous et revisionnez les
-          formations passées.
+          Nos formations courtes vous aident à concevoir des services publics
+          numériques simples et accessibles. Elles sont réservées aux agents
+          publics : renseignez-vous, inscrivez-vous et visionnez les replays.
         </p>
       </div>
     </div>
 
     <div class="dg-content dg-content--lg">
       <section class="dg-content fr-px-0 fr-px-md-2w">
-        <h2>Les prochaines sessions</h2>
+        <h2>Nos prochaines sessions</h2>
 
         <fieldset class="fr-segmented fr-segmented--no-legend fr-mb-4w">
           <legend class="fr-segmented__legend">Mode d'affichage</legend>
@@ -1010,7 +1010,7 @@ export default {
       {
         name: "description",
         content:
-          "Les ateliers s’adressent exclusivement aux agents et salariés des services publics : renseignez-vous, inscrivez-vous et revisionnez les formations passées.",
+          "Nos formations courtes vous aident à concevoir des services publics numériques simples et accessibles. Elles sont réservées aux agents publics : renseignez-vous, inscrivez-vous et visionnez les replays.",
       },
       {
         property: "og:title",
@@ -1019,7 +1019,7 @@ export default {
       {
         property: "og:description",
         content:
-          "Les ateliers s’adressent exclusivement aux agents et salariés des services publics  : renseignez-vous, inscrivez-vous et revisionnez les formations passées.",
+          "Nos formations courtes vous aident à concevoir des services publics numériques simples et accessibles. Elles sont réservées aux agents publics : renseignez-vous, inscrivez-vous et visionnez les replays.",
       },
       {
         property: "og:image",

@@ -25,83 +25,159 @@
           />Formations
         </h1>
         <p class="fr-text--lead">
-          Les ateliers s’adressent exclusivement aux agents et salariés des
-          services publics : renseignez-vous, inscrivez-vous et revisionnez les
-          formations passées.
+          Nos formations courtes vous aident à concevoir des services publics
+          numériques simples et accessibles. Elles sont réservées aux agents
+          publics : renseignez-vous, inscrivez-vous et visionnez les replays.
         </p>
       </div>
     </div>
 
     <div class="dg-content dg-content--lg">
       <section class="dg-content fr-px-0 fr-px-md-2w">
-        <div class="fr-grid-row fr-grid-row--gutters fr-mb-6w">
-          <div
-            v-for="{ node } in sortedFormations"
-            :key="node.id"
-            class="fr-col-12 fr-col-sm-6"
-          >
-            <div class="fr-tile fr-enlarge-link">
-              <div class="fr-tile__body">
-                <div class="fr-tile__content">
-                  <h2 class="fr-tile__title">
-                    <g-link
-                      :to="'/formations/' + node.slug + '/'"
-                      class="fr-tile__link fr-text--lg"
-                      >{{ node.nom }}</g-link
-                    >
-                  </h2>
-                  <p class="fr-badge fr-badge--sm">
-                    {{ node.cours.filter((cours) => cours.publier).length }}
-                    {{
-                      node.cours.filter((cours) => cours.publier).length > 1
-                        ? "formations"
-                        : "formation"
-                    }}
-                  </p>
-                </div>
-              </div>
-              <div class="fr-tile__header">
-                <div class="fr-tile__img dg-picto dg-picto--rotate">
-                  <img
-                    v-if="node.slug == 'design'"
-                    svg-inline
-                    src="'../assets/images/design-picto.svg'"
-                    class="fr-responsive-img"
-                    aria-hidden="true"
-                  />
-                  <img
-                    v-else-if="node.slug == 'accessibilite'"
-                    svg-inline
-                    src="'../assets/images/accessibilite-picto.svg'"
-                    class="fr-responsive-img"
-                    aria-hidden="true"
-                  />
-                  <img
-                    v-if="node.slug == 'recherche-utilisateur'"
-                    svg-inline
-                    src="'../assets/images/recherche-utilisateur-picto.svg'"
-                    class="fr-responsive-img"
-                    aria-hidden="true"
-                  />
-                  <img
-                    v-else-if="node.slug == 'ecoconception'"
-                    svg-inline
-                    src="'../assets/images/ecoconception-picto.svg'"
-                    class="fr-responsive-img"
-                    aria-hidden="true"
-                  />
-                  <img
-                    v-else-if="node.slug == 'simplification-information'"
-                    svg-inline
-                    src="'../assets/images/simplification-information-picto.svg'"
-                    class="fr-responsive-img"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
+        <h2>Nos prochaines sessions</h2>
+
+        <fieldset class="fr-segmented fr-segmented--no-legend fr-mb-4w">
+          <legend class="fr-segmented__legend">Mode d'affichage</legend>
+          <div class="fr-segmented__elements">
+            <div class="fr-segmented__element">
+              <input
+                type="radio"
+                id="mode-liste"
+                name="mode-vue"
+                value="formation"
+                v-model="viewMode"
+                @change="viewMode = 'formation'"
+              />
+              <label class="fr-icon-list-unordered fr-label" for="mode-liste">
+                Par formation
+              </label>
+            </div>
+            <div class="fr-segmented__element">
+              <input
+                type="radio"
+                id="mode-date"
+                name="mode-vue"
+                value="date"
+                v-model="viewMode"
+                @change="viewMode = 'date'"
+              />
+              <label class="fr-icon-calendar-line fr-label" for="mode-date">
+                Par date
+              </label>
             </div>
           </div>
-        </div>
+        </fieldset>
+
+        <section v-if="viewMode === 'formation'" class="dg-content fr-mb-6w">
+          <ul
+            v-if="sessionsByFormation.length > 0"
+            class="fr-grid-row fr-grid-row--gutters dg-list-no-decoration"
+          >
+            <li
+              v-for="cours in sessionsByFormation"
+              :key="cours.id"
+              class="fr-col-12"
+            >
+              <div class="fr-card fr-enlarge-link">
+                <div class="fr-card__body">
+                  <div class="fr-card__content">
+                    <!-- Titre de la carte -->
+                    <h3 class="fr-card__title">
+                      <g-link
+                        :to="`/formations/${cours.formationSlug}/${cours.coursSlug}/`"
+                        class="fr-card__link fr-h6"
+                      >
+                        {{ cours.coursNom }}
+                      </g-link>
+                    </h3>
+
+                    <!-- Zone supérieure : badges généraux du cours -->
+                    <div v-if="cours.FormationSur2Jours" class="fr-card__start">
+                      <ul class="fr-badges-group">
+                        <li>
+                          <p class="fr-badge fr-badge--sm fr-badge--info">
+                            Formation sur 2 jours
+                          </p>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Description principale de la carte -->
+                    <p v-if="cours.descriptionCourte" class="fr-card__desc">
+                      {{ cours.descriptionCourte }}
+                    </p>
+
+                    <!-- Zone inférieure : liste des prochaines dates -->
+                    <div class="fr-card__end fr-mt-0">
+                      <ul>
+                        <li
+                          v-for="s in cours.sessions"
+                          :key="s.id"
+                          class="fr-mb-1v"
+                        >
+                          <span class="fr-text--bold"
+                            >{{ s.dateLabel }}&nbsp;—
+                          </span>
+                          <p class="fr-badge fr-badge--sm dg-inline-badges">
+                            {{ s.lieuDeParticipation }}
+                          </p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <p v-else>Aucune session programmée pour le moment.</p>
+        </section>
+
+        <section v-else class="dg-content fr-mb-6w">
+          <ul v-if="sessionsByDate.length > 0" class="dg-list-no-decoration">
+            <li
+              v-for="(group, index) in sessionsByDate"
+              :key="group.dayKey"
+              class="fr-mb-4w"
+            >
+              <h3 class="fr-h6 fr-my-2w">{{ group.dateLabel }}</h3>
+
+              <ul class="fr-pl-2w">
+                <li v-for="s in group.sessions" :key="s.id" class="fr-mb-1w">
+                  <div class="fr-mb-1w">
+                    <g-link
+                      :to="`/formations/${s.formationSlug}/${s.coursSlug}/`"
+                      class="fr-link"
+                    >
+                      <strong>{{ s.coursNom }}</strong>
+                    </g-link>
+                  </div>
+
+                  <ul class="fr-badges-group fr-mt-1v">
+                    <li v-if="s.lieuDeParticipation">
+                      <p class="fr-badge fr-badge--sm">
+                        {{ s.lieuDeParticipation }}
+                      </p>
+                    </li>
+                    <li v-if="s.FormationSur2Jours">
+                      <p class="fr-badge fr-badge--sm fr-badge--info">
+                        Formation sur 2 jours
+                      </p>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+
+              <!-- Ligne de séparation DSFR (masquée après la dernière date) -->
+              <hr
+                v-if="index < sessionsByDate.length - 1"
+                class="fr-hr fr-mt-4w fr-pb-1v"
+              />
+            </li>
+          </ul>
+
+          <p v-else>Aucune session programmée pour le moment.</p>
+        </section>
       </section>
 
       <section id="formations" class="dg-block fr-mt-8w">
@@ -622,6 +698,7 @@
         node {
           id
           nom
+          descriptionCourte
           rang
           slug
           type
@@ -630,12 +707,17 @@
           publier
           formation {
             id
+            nom
             slug
           }
           sessions {
             id
             date
             ouverte
+            debut
+            fin
+            lieu
+            Formation_sur_2_jours
           }
         }
       }
@@ -649,6 +731,7 @@ export default {
     return {
       types: [],
       tags: [],
+      viewMode: "formation", // "formation" ou "date"
     };
   },
   mounted() {
@@ -690,6 +773,16 @@ export default {
         }
       }
     },
+    formatDate: function (timestampMs) {
+      return new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(timestampMs));
+    },
   },
   computed: {
     sortedFormations: function () {
@@ -700,25 +793,40 @@ export default {
     filterCours: function () {
       const someTypes = this.types.length > 0;
       const someTags = this.tags.length > 0;
-      if (someTypes || someTags) {
-        return this.$page.allCours.edges
-          .filter((edge) => {
-            var testType = this.types.indexOf(edge.node.type) > -1;
-            var testTag = false;
-            edge.node.tags.forEach((tag) => {
-              testTag = testTag || this.tags.indexOf(tag) > -1;
-            });
-            if (someTypes && !someTags) return testType && edge.node.publier;
-            else if (!someTypes && someTags)
-              return testTag && edge.node.publier;
-            else return testType && testTag && edge.node.publier;
-          })
-          .sort((a, b) => a.node.rang - b.node.rang);
-      } else {
-        return this.$page.allCours.edges
-          .filter((cours) => cours.node.publier)
-          .sort((a, b) => a.node.rang - b.node.rang);
-      }
+
+      // Attribution d'un rang de priorité selon le statut :
+      // 1 : Inscriptions ouvertes (en premier)
+      // 2 : Formations sans badge (ni inscriptions ouvertes, ni replay)
+      // 3 : Replay disponible (à la fin)
+      const getPriority = (node) => {
+        if (this.futurCours.includes(node.id)) return 1;
+        if (node.replay) return 3;
+        return 2;
+      };
+
+      return this.$page.allCours.edges
+        .filter((edge) => {
+          if (!edge.node.publier) return false;
+
+          const testType = this.types.indexOf(edge.node.type) > -1;
+          const testTag = edge.node.tags.some(
+            (tag) => this.tags.indexOf(tag) > -1,
+          );
+
+          if (someTypes && !someTags) return testType;
+          if (!someTypes && someTags) return testTag;
+          if (someTypes && someTags) return testType && testTag;
+          return true;
+        })
+        .sort((a, b) => {
+          const priorityDiff = getPriority(a.node) - getPriority(b.node);
+
+          // Tri selon le statut (Ouvertes -> Autres -> Replay)
+          if (priorityDiff !== 0) return priorityDiff;
+
+          // À statut égal, tri par rang d'origine
+          return a.node.rang - b.node.rang;
+        });
     },
     futurCours: function () {
       var futurList = [];
@@ -751,6 +859,150 @@ export default {
       });
       return list;
     },
+    sessionsByDate: function () {
+      const allSessions = [];
+      const now = Date.now();
+
+      // 1. Récupération de toutes les sessions ouvertes à venir
+      this.$page.allCours.edges.forEach(({ node: cours }) => {
+        if (cours.publier && cours.sessions) {
+          cours.sessions.forEach((session) => {
+            const sessionDateMs = session.date * 1000;
+            if (session.ouverte && sessionDateMs > now) {
+              allSessions.push({
+                id: session.id,
+                dateMs: sessionDateMs,
+                coursNom: cours.nom,
+                coursSlug: cours.slug,
+                formationNom: cours.formation.nom,
+                formationSlug: cours.formation.slug,
+                lieuDeParticipation: session.lieu,
+                debut: session.debut,
+                fin: session.fin,
+                FormationSur2Jours: session.Formation_sur_2_jours,
+              });
+            }
+          });
+        }
+      });
+
+      // 2. Tri chronologique
+      allSessions.sort((a, b) => a.dateMs - b.dateMs);
+
+      // 3. Regroupement par jour
+      const groups = [];
+      allSessions.forEach((session) => {
+        const dayKey = new Date(session.dateMs).toISOString().split("T")[0];
+
+        const dateLabel = new Intl.DateTimeFormat("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date(session.dateMs));
+
+        let existingGroup = groups.find((g) => g.dayKey === dayKey);
+        if (!existingGroup) {
+          existingGroup = {
+            dayKey,
+            dateLabel: dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1),
+            sessions: [],
+          };
+          groups.push(existingGroup);
+        }
+
+        existingGroup.sessions.push(session);
+      });
+
+      return groups;
+    },
+    sessionsByFormation: function () {
+      const formationsList = [];
+      const now = Date.now();
+
+      this.$page.allCours.edges.forEach(({ node: cours }) => {
+        if (cours.publier && cours.sessions) {
+          const validSessions = cours.sessions
+            .filter((session) => session.ouverte && session.date * 1000 > now)
+            .map((session) => {
+              const sessionDateMs = session.date * 1000;
+              const startDate = new Date(sessionDateMs);
+              const isTwoDays = session.Formation_sur_2_jours;
+
+              let dateLabel = "";
+
+              if (isTwoDays) {
+                // Calcul du jour suivant (+ 1 jour calendaire)
+                const endDate = new Date(startDate);
+                endDate.setDate(startDate.getDate() + 1);
+
+                const sameMonth = startDate.getMonth() === endDate.getMonth();
+                const sameYear =
+                  startDate.getFullYear() === endDate.getFullYear();
+
+                // Formatage du 1er jour : "mercredi 6" (ou avec mois/année si changement)
+                const startOptions = { weekday: "long", day: "numeric" };
+                if (!sameMonth) startOptions.month = "long";
+                if (!sameYear) startOptions.year = "numeric";
+
+                const startPart = new Intl.DateTimeFormat(
+                  "fr-FR",
+                  startOptions,
+                ).format(startDate);
+
+                // Formatage du 2e jour : toujours complet ("jeudi 7 janvier 2027")
+                const endPart = new Intl.DateTimeFormat("fr-FR", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }).format(endDate);
+
+                dateLabel = `${startPart} et ${endPart}`;
+              } else {
+                // Formatage classique sur 1 jour
+                dateLabel = new Intl.DateTimeFormat("fr-FR", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }).format(startDate);
+              }
+
+              return {
+                id: session.id,
+                dateMs: sessionDateMs,
+                dateLabel:
+                  dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1),
+                lieuDeParticipation: session.lieu,
+                FormationSur2Jours: isTwoDays,
+                debut: session.debut,
+                fin: session.fin,
+              };
+            })
+            .sort((a, b) => a.dateMs - b.dateMs);
+
+          if (validSessions.length > 0) {
+            formationsList.push({
+              id: cours.id,
+              coursNom: cours.nom,
+              descriptionCourte: cours.descriptionCourte,
+              coursSlug: cours.slug,
+              formationNom: cours.formation.nom,
+              formationSlug: cours.formation.slug,
+              FormationSur2Jours: Boolean(
+                validSessions.some((s) => s.FormationSur2Jours),
+              ),
+              sessions: validSessions,
+            });
+          }
+        }
+      });
+
+      return formationsList.sort(
+        (a, b) => a.sessions[0].dateMs - b.sessions[0].dateMs,
+      );
+    },
   },
   metaInfo: {
     title: "Les formations",
@@ -758,7 +1010,7 @@ export default {
       {
         name: "description",
         content:
-          "Les ateliers s’adressent exclusivement aux agents et salariés des services publics : renseignez-vous, inscrivez-vous et revisionnez les formations passées.",
+          "Nos formations courtes vous aident à concevoir des services publics numériques simples et accessibles. Elles sont réservées aux agents publics : renseignez-vous, inscrivez-vous et visionnez les replays.",
       },
       {
         property: "og:title",
@@ -767,7 +1019,7 @@ export default {
       {
         property: "og:description",
         content:
-          "Les ateliers s’adressent exclusivement aux agents et salariés des services publics  : renseignez-vous, inscrivez-vous et revisionnez les formations passées.",
+          "Nos formations courtes vous aident à concevoir des services publics numériques simples et accessibles. Elles sont réservées aux agents publics : renseignez-vous, inscrivez-vous et visionnez les replays.",
       },
       {
         property: "og:image",

@@ -17,13 +17,6 @@
               >
             </li>
             <li>
-              <g-link
-                :to="'/formations/' + $page.cours.formation.slug + '/'"
-                class="fr-breadcrumb__link"
-                >{{ $page.cours.formation.nom }}</g-link
-              >
-            </li>
-            <li>
               <a class="fr-breadcrumb__link" aria-current="page">{{
                 $page.cours.nom
               }}</a>
@@ -236,8 +229,14 @@
         <strong>Prochaine session</strong> : aucune session de prévue pour le
         moment.
       </p>
-      <p v-if="$page.cours.slug == 'atelier-test-usager'" class="dg-inline-block fr-mb-1w">
-        <span class="fr-badge  fr-badge--new fr-badge-sm">Attention !</span> Cette formation se déroule sur <strong>deux jours consécutifs</strong> et il est <strong>impératif d’assister à l’intégralité</strong>.
+      <p
+        v-if="$page.cours.slug == 'atelier-test-usager'"
+        class="dg-inline-block fr-mb-1w"
+      >
+        <span class="fr-badge fr-badge--new fr-badge-sm">Attention !</span>
+        Cette formation se déroule sur
+        <strong>deux jours consécutifs</strong> et il est
+        <strong>impératif d’assister à l’intégralité</strong>.
       </p>
       <div v-show="futurOpenSessions.length >= 1">
         <h2 class="fr-mt-6w">Inscription</h2>

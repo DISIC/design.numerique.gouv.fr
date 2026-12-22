@@ -69,11 +69,11 @@
         </fieldset>
 
         <section v-if="viewMode === 'formation'" class="dg-content fr-mb-6w">
-          <div
+          <ul
             v-if="sessionsByFormation.length > 0"
-            class="fr-grid-row fr-grid-row--gutters"
+            class="fr-grid-row fr-grid-row--gutters dg-list-no-decoration"
           >
-            <div
+            <li
               v-for="cours in sessionsByFormation"
               :key="cours.id"
               class="fr-col-12"
@@ -91,6 +91,17 @@
                       </g-link>
                     </h3>
 
+                    <!-- Zone supérieure : badges généraux du cours -->
+                    <div v-if="cours.FormationSur2Jours" class="fr-card__start">
+                      <ul class="fr-badges-group">
+                        <li>
+                          <p class="fr-badge fr-badge--sm fr-badge--info">
+                            Formation sur 2 jours
+                          </p>
+                        </li>
+                      </ul>
+                    </div>
+
                     <!-- Description principale de la carte -->
                     <p v-if="cours.descriptionCourte" class="fr-card__desc">
                       {{ cours.descriptionCourte }}
@@ -99,37 +110,32 @@
                     <!-- Zone inférieure : liste des prochaines dates -->
                     <div class="fr-card__end fr-mt-0">
                       <ul>
-                        <li v-for="s in cours.sessions" :key="s.id">
+                        <li
+                          v-for="s in cours.sessions"
+                          :key="s.id"
+                          class="fr-mb-1v"
+                        >
                           <span class="fr-text--bold"
                             >{{ s.dateLabel }}&nbsp;—
                           </span>
-                          <ul class="fr-badges-group dg-inline-badges fr-mt-1w">
-                            <li v-if="s.lieuDeParticipation">
-                              <p class="fr-badge fr-badge--sm">
-                                {{ s.lieuDeParticipation }}
-                              </p>
-                            </li>
-                            <li v-if="cours.FormationSur2Jours">
-                              <p class="fr-badge fr-badge--sm fr-badge--info">
-                                Formation sur 2 jours
-                              </p>
-                            </li>
-                          </ul>
+                          <p class="fr-badge fr-badge--sm dg-inline-badges">
+                            {{ s.lieuDeParticipation }}
+                          </p>
                         </li>
                       </ul>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
 
           <p v-else>Aucune session programmée pour le moment.</p>
         </section>
 
         <section v-else class="dg-content fr-mb-6w">
-          <div v-if="sessionsByDate.length > 0">
-            <div
+          <ul v-if="sessionsByDate.length > 0" class="dg-list-no-decoration">
+            <li
               v-for="(group, index) in sessionsByDate"
               :key="group.dayKey"
               class="fr-mb-4w"
@@ -167,8 +173,8 @@
                 v-if="index < sessionsByDate.length - 1"
                 class="fr-hr fr-mt-4w fr-pb-1v"
               />
-            </div>
-          </div>
+            </li>
+          </ul>
 
           <p v-else>Aucune session programmée pour le moment.</p>
         </section>

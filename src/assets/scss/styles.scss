@@ -177,7 +177,8 @@ code {
   }
 
   &-content {
-    margin: 0 auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     max-width: $md-width;
 
 

@@ -793,25 +793,40 @@ export default {
     filterCours: function () {
       const someTypes = this.types.length > 0;
       const someTags = this.tags.length > 0;
-      if (someTypes || someTags) {
-        return this.$page.allCours.edges
-          .filter((edge) => {
-            var testType = this.types.indexOf(edge.node.type) > -1;
-            var testTag = false;
-            edge.node.tags.forEach((tag) => {
-              testTag = testTag || this.tags.indexOf(tag) > -1;
-            });
-            if (someTypes && !someTags) return testType && edge.node.publier;
-            else if (!someTypes && someTags)
-              return testTag && edge.node.publier;
-            else return testType && testTag && edge.node.publier;
-          })
-          .sort((a, b) => a.node.rang - b.node.rang);
-      } else {
-        return this.$page.allCours.edges
-          .filter((cours) => cours.node.publier)
-          .sort((a, b) => a.node.rang - b.node.rang);
-      }
+
+      // Attribution d'un rang de priorité selon le statut :
+      // 1 : Inscriptions ouvertes (en premier)
+      // 2 : Formations sans badge (ni inscriptions ouvertes, ni replay)
+      // 3 : Replay disponible (à la fin)
+      const getPriority = (node) => {
+        if (this.futurCours.includes(node.id)) return 1;
+        if (node.replay) return 3;
+        return 2;
+      };
+
+      return this.$page.allCours.edges
+        .filter((edge) => {
+          if (!edge.node.publier) return false;
+
+          const testType = this.types.indexOf(edge.node.type) > -1;
+          const testTag = edge.node.tags.some(
+            (tag) => this.tags.indexOf(tag) > -1,
+          );
+
+          if (someTypes && !someTags) return testType;
+          if (!someTypes && someTags) return testTag;
+          if (someTypes && someTags) return testType && testTag;
+          return true;
+        })
+        .sort((a, b) => {
+          const priorityDiff = getPriority(a.node) - getPriority(b.node);
+
+          // Tri selon le statut (Ouvertes -> Autres -> Replay)
+          if (priorityDiff !== 0) return priorityDiff;
+
+          // À statut égal, tri par rang d'origine
+          return a.node.rang - b.node.rang;
+        });
     },
     futurCours: function () {
       var futurList = [];

@@ -206,14 +206,8 @@
           <li v-bind:key="session.id" v-for="session in futurSessions">
             <div v-show="session.ouverte">
               {{ session.Date_a_ecrire_sur_le_site }}
-              <p
-                class="fr-badge fr-badge--sm fr-badge--new"
-                v-if="session.lieuDeParticipation == 'Visioconférence'"
-              >
-                {{ session.lieuDeParticipation }}
-              </p>
-              <p v-else class="fr-badge fr-badge--sm fr-badge--no-icon">
-                Présentiel à Paris
+              <p class="fr-badge fr-badge--sm fr-badge--no-icon">
+                {{ session.lieu }}
               </p>
             </div>
             <div v-show="!session.ouverte">
@@ -293,14 +287,8 @@
                     <label class="fr-label" :for="session.id">
                       {{ session.Date_a_ecrire_sur_le_site }}
                       <span
-                        class="fr-mt-1w fr-badge fr-badge--sm fr-badge--new"
-                        v-if="session.lieuDeParticipation == 'Visioconférence'"
-                        >{{ session.lieuDeParticipation }}</span
-                      >
-                      <span
-                        v-else
                         class="fr-mt-1w fr-badge fr-badge--sm fr-badge--no-icon"
-                        >Présentiel à Paris</span
+                        >{{ session.lieu }}</span
                       >
                     </label>
                   </div>
@@ -635,7 +623,7 @@
       sessions (sortBy: "date", order: ASC) {
         id
         Date_a_ecrire_sur_le_site
-        lieuDeParticipation
+        lieu
         date
         debut
         fin

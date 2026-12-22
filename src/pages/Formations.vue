@@ -119,7 +119,7 @@
                             >{{ s.dateLabel }}&nbsp;—
                           </span>
                           <p class="fr-badge fr-badge--sm dg-inline-badges">
-                            {{ s.lieuDeParticipation }}
+                            {{ s.lieu }}
                           </p>
                         </li>
                       </ul>
@@ -154,9 +154,9 @@
                   </div>
 
                   <ul class="fr-badges-group fr-mt-1v">
-                    <li v-if="s.lieuDeParticipation">
+                    <li v-if="s.lieu">
                       <p class="fr-badge fr-badge--sm">
-                        {{ s.lieuDeParticipation }}
+                        {{ s.lieu }}
                       </p>
                     </li>
                     <li v-if="s.FormationSur2Jours">
@@ -876,7 +876,7 @@ export default {
                 coursSlug: cours.slug,
                 formationNom: cours.formation.nom,
                 formationSlug: cours.formation.slug,
-                lieuDeParticipation: session.lieu,
+                lieu: session.lieu,
                 debut: session.debut,
                 fin: session.fin,
                 FormationSur2Jours: session.Formation_sur_2_jours,
@@ -974,7 +974,7 @@ export default {
                 dateMs: sessionDateMs,
                 dateLabel:
                   dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1),
-                lieuDeParticipation: session.lieu,
+                lieu: session.lieu,
                 FormationSur2Jours: isTwoDays,
                 debut: session.debut,
                 fin: session.fin,
